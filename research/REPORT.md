@@ -19,7 +19,7 @@ Code: `research/`. Numbers: `research/results/`. Figures: `research/figures/`.
 3. **The official dmg777k split is not random.** A classifier tells train from valid/test apart with AUC 0.92–0.98, from words, neighbours or location alone. Test monuments mostly have long, multi-part register descriptions that are rare in train (36% of test nodes vs 8% of train). This is why the "official validation is harder" effect appears in M4, and why structure features (hubs, photographers, walk embeddings) transfer badly.
 4. **Geography helps only on BGS+, and only when it enters through the neighbours' content.** Grid cells memorise regions: 0.80 on random folds, 0.38 on unseen regions. *Geo-context* (the averaged words of the 10 nearest rock units, no labels used) keeps 0.69 on unseen regions, and stacked with the unit's own words it is the most robust model (0.886 on unseen regions). On dmg777k, location carries almost no class signal.
 5. **GeoRDF2Vec's geographic walk biasing changed nothing anywhere we measured.** This holds in M4's walk embeddings and here in exact expected-walk text features: uniform and geo-weighted transitions differ by ≤0.007.
-6. **Walk embeddings can be helped by splitting literals into word nodes** (BGS+: 0.740 → 0.771 CV, 0.709 → 0.792 test, one seed), but they stay far below reading the words directly. Walks reach a word node on only ~1.5% of steps.
+6. **Splitting literals into word nodes helps walk embeddings** (dmg777k test 0.684 → 0.752, above M4's best of 0.691; BGS+ CV 0.740 → 0.771; one seed each), but they stay far below reading the words directly. Walks reach a word node on only ~1.5% of steps.
 7. **Did not work:** expected-walk (propagated) text features, sentence encoders (MiniLM, e5-small) instead of TF-IDF, class-balanced weights, char n-grams, bigrams, head words, per-description classification, and fusion by plain concatenation on dmg777k. Details in [Negative results](#negative-results).
 
 ![Overview](figures/overview.png)
@@ -125,7 +125,7 @@ The walk embedding was reproduced first with our runner (`research/embed.py`, th
 | Walk embedding (seed 0) | BGS+ CV | BGS+ test | dmg777k valid | dmg777k test |
 |---|---|---|---|---|
 | RDF2Vec through literals | 0.740 | 0.709 | 0.701 | 0.684 |
-| + word nodes | 0.771 | 0.792 | *queued* | *queued* |
+| + word nodes | 0.771 | 0.792 | 0.739 | 0.752 |
 | GeoRDF2Vec best (relation-aware, hubs10, no lang) + word nodes | 0.806 | 0.792 | *queued* | *queued* |
 | *for reference: M4 `geo_best_hubs10`, 5 seeds* | *0.795 ± 0.049* | *0.758* | *0.705* | *0.691* |
 | RDF2Vec + word nodes + "near" edges to the 5 nearest peers (geo-context in walks) | **0.825** | 0.919 | – | – |
@@ -139,7 +139,7 @@ Spatial-block CV of the BGS+ walk embeddings (random folds → unseen regions):
 | + word nodes + near edges | 0.819 | 0.676 |
 | *M4 `geo_best_hubs10`* | *0.795* | *0.684* |
 
-- **On BGS+, word nodes lift both walk types by about 0.03 CV** (RDF2Vec 0.740 → 0.771; GeoRDF2Vec best 0.795 in M4 → 0.806). This is within one seed's noise (std 0.02–0.06), so it needs more seeds before it counts.
+- **Word nodes help walk embeddings on both datasets.** On dmg777k: RDF2Vec 0.701 → 0.739 valid, 0.684 → 0.752 test, above M4's best (0.691 test); with 2,001 test nodes, +0.07 is well outside noise. On BGS+ both walk types gain about 0.03 CV (RDF2Vec 0.740 → 0.771; GeoRDF2Vec best 0.795 in M4 → 0.806), which is within one seed's noise (std 0.02–0.06).
 - **"Near" edges give the best walk embedding on BGS+** (0.825 CV, +0.03 over M4's best), but they don't transfer:
   - On unseen regions they score 0.676, below the same walks without them (0.705).
   - Inside a walk embedding, the neighbours become a region fingerprint, much like grid cells. As a separate TF-IDF block (section 4), the same neighbours stay content and transfer.

@@ -75,3 +75,4 @@
 {"dataset": "dmg777k", "name": "words + intro-cut words (120)", "macro_f1": 0.8555602893069538, "accuracy": 0.9000999000999002, "mcc": 0.8559709408561373, "C": 10}
 {"dataset": "bgs", "name": "walk embedding geo_best_text, 5x10", "macro_f1": 0.8058726220819201, "accuracy": 0.8282608695652175, "mcc": 0.6310962781145593, "macro_f1_std_folds": 0.07166681130607179}
 {"dataset": "bgs", "name": "walk embedding rdf2vec_tl_text_near, 5x10", "macro_f1": 0.825378785098166, "accuracy": 0.8465217391304347, "mcc": 0.6698751418328283, "macro_f1_std_folds": 0.07855268529021077}
+{"dataset": "dmg777k", "name": "walk embedding rdf2vec_tl_text", "macro_f1": 0.7393494192422972, "accuracy": 0.7732267732267732, "mcc": 0.6720837222412246, "C": 1}
