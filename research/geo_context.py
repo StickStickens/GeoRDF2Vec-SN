@@ -40,7 +40,8 @@ def peers(dataset: str):
     return peer, xy, docs, peer_type
 
 
-def block(dataset: str, k: int = 10, max_km: float | None = None) -> sp.csr_matrix:
+def block(dataset: str, k: int = 10, max_km: float | None = None, decay_km: float | None = None) -> sp.csr_matrix:
+    """decay_km: weight neighbours by exp(-distance / decay_km) instead of equally."""
     peer, xy, docs, _ = peers(dataset)
     X = TfidfVectorizer(token_pattern=r"(?u)\b[^\W\d_]{2,}\b", min_df=2, sublinear_tf=True).fit_transform(docs.to_numpy())
     lab = labels(dataset)
@@ -50,6 +51,8 @@ def block(dataset: str, k: int = 10, max_km: float | None = None) -> sp.csr_matr
     dist, idx = nn.kneighbors(xy[pos[has].astype(int)])
     dist, idx = dist[:, 1:], idx[:, 1:]  # drop the node itself
     w = np.ones_like(dist) if max_km is None else (dist <= max_km).astype(float)
+    if decay_km:
+        w = w * np.exp(-dist / decay_km)
     rows = np.repeat(np.flatnonzero(has), k)
     A = sp.csr_matrix((w.ravel(), (rows, idx.ravel())), shape=(len(lab), len(peer)))
     return normalize(normalize(A, norm="l1") @ X)

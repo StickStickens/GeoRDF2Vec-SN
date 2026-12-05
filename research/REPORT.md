@@ -114,6 +114,7 @@ The walk embedding was reproduced first with our runner (`research/embed.py`, th
 
 - **Coordinates as features only memorise the map.** Grid cells and kNN collapse on unseen regions: grid cells end below the majority class (0.38).
 - **Geo-context transfers.** It describes the geology around a unit with words that mean the same everywhere ("till", "terrace"), so it keeps most of its value on unseen regions. It also adds to the unit's own words: +0.04 on unseen regions, the largest geographic gain we found.
+- **The gain is stable across settings, not a tuned result.** Stacked with words, geo-context with k = 5, 10, 25 or 50 neighbours, with exponential distance decay (20 km) or a 30 km radius, scores 0.871–0.891 on unseen regions. Every variant beats words alone (0.848). See `results/spatial_cv.csv`.
 - **This is the useful form of the project's idea "location informs the embedding":** pass on *what is nearby*, not *where it is*.
 - **dmg777k:** geography adds nothing (geo-context 0.34, grid 0.28). Monument type is not spatially clustered beyond towns vs. countryside. Among monuments the stack with geo-context scores best on test (0.864), but within noise of the others.
 
@@ -125,8 +126,11 @@ The walk embedding was reproduced first with our runner (`research/embed.py`, th
 |---|---|---|---|---|
 | RDF2Vec through literals | 0.740 | 0.709 | 0.701 | 0.684 |
 | + word nodes | 0.771 | 0.792 | *queued* | *queued* |
-| GeoRDF2Vec best (relation-aware, hubs10, no lang) + word nodes | *queued* | *queued* | *queued* | *queued* |
+| GeoRDF2Vec best (relation-aware, hubs10, no lang) + word nodes | 0.806 | 0.792 | *queued* | *queued* |
+| *for reference: M4 `geo_best_hubs10`, 5 seeds* | *0.795 ± 0.049* | *0.758* | *0.705* | *0.691* |
+| RDF2Vec + word nodes + "near" edges to the 5 nearest peers (geo-context in walks) | *queued* | *queued* | – | – |
 
+- **On BGS+, word nodes lift both walk types by about 0.03 CV** (RDF2Vec 0.740 → 0.771; GeoRDF2Vec best 0.795 in M4 → 0.806). This is within one seed's noise (std 0.02–0.06), so it needs more seeds before it counts.
 - **Why the gain is small:** a monument has ~20 edges and one leads to its description, so only ~1.5% of walk steps land on a word node.
 - **Stronger variants for later:** attach words to the entity directly, or up-weight literal edges.
 
@@ -153,6 +157,7 @@ Validation macro F1 (dmg777k valid / BGS+ 5×3 CV); reference: words alone 0.866
 | Concatenating words with neighbourhood / grid / walk embedding | 0.850 / 0.848 / 0.847 | – / 0.917 / 0.931 |
 | First 6 words of the description, alone / added | 0.804 / 0.861 | – |
 | Classify each description separately, mean / max probability | 0.825 / 0.826 | – |
+| Long register descriptions cut to their *Inleiding* section (all / first 60 / 120 words) | 0.861 / 0.861 / 0.849 | – |
 
 All of these are in `research/results/log.jsonl`.
 
@@ -171,8 +176,8 @@ All of these are in `research/results/log.jsonl`.
 2. **Next 3 hours:**
    - **Seeds:** 2 more seeds for the word-node embeddings, so their gain is more than one run.
    - **Words on the entity:** walks with words attached directly to the entity (stronger text in walks).
-   - **Geo-context variants:** distance-weighted, other k, other peer sets.
-   - **Long dmg777k texts:** the structured sections (*Inleiding / Omschrijving / Waardering*) as separate blocks. The long test texts are the remaining error.
+   - **Geo-context inside the walks:** add edges from each entity to its k nearest peers, a "near" relation, and test it with GeoRDF2Vec walks. This is the walk-native version of the one geographic signal that survives unseen regions.
+   - **Long dmg777k texts:** they are the remaining error (castles/estates vs. their outbuildings). Cutting them to the introduction did not help, so the fix probably needs labels at component level, or a model that reads which building the description is about.
 3. **Compute.** Feature methods run in minutes here; walk embeddings are the bottleneck (~45 min each, ~3× slower than the M1 runs in M4). A desktop with 16+ fast cores would cut this to ~15 min, and a 5-seed walk study (2 datasets × 4 configurations × 5 seeds = 40 runs) would take ~10 h there instead of ~30 h here.
 
 ## Reproduce

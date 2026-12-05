@@ -33,7 +33,7 @@ from preprocessing.load import ENTITY, WKT
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "research" / "runs"
 TL = dict(direction="through_literals", start="entities", return_at_dead_end=True)
-EXTRA = dict(text_tokens=False, token_max_df=0.02, num_bins=0, geo_cells=(), geo_cell_src="own", sg=0, negative=5)
+EXTRA = dict(text_tokens=False, token_max_df=0.02, num_bins=0, geo_cells=(), geo_cell_src="own", geo_near=0, sg=0, negative=5)
 BEST = {**TL, "flood": "relation_aware", "weights": "minmax", "strip_lang": True, "drop_hubs": 10}
 CONFIGS = {
     "rdf2vec_tl": TL,
@@ -44,6 +44,8 @@ CONFIGS = {
     "rdf2vec_tl_text_cells": {**TL, "text_tokens": True, "geo_cells": (2, 10, 50)},
     "geo_best_text": {**BEST, "text_tokens": True},
     "geo_best_text_cells": {**BEST, "text_tokens": True, "geo_cells": (2, 10, 50)},
+    # geo-context inside the walks: each peer entity -near-> its k nearest peers (research/geo_context.py)
+    "rdf2vec_tl_text_near": {**TL, "text_tokens": True, "geo_near": 5},
     # word2vec variants
     "rdf2vec_tl_sg": {**TL, "sg": 1, "walks_per_node": 50},
     "rdf2vec_tl_w50": {**TL, "walks_per_node": 50},
@@ -134,6 +136,15 @@ def run(dataset: str, config: str, seed: int, params: dict | None = None) -> Pat
         cells = cell_edges(keys, lon, lat, params["geo_cells"])
         aug = pd.concat([aug, cells], ignore_index=True)
         info["cell_edges"] = len(cells)
+    if params["geo_near"]:
+        from sklearn.neighbors import NearestNeighbors
+        from research.geo_context import peers
+        peer, xy, _, _ = peers(dataset)
+        _, idx = NearestNeighbors(n_neighbors=params["geo_near"] + 1).fit(xy).kneighbors(xy)
+        near = pd.DataFrame({"subject": np.repeat(peer.to_numpy(), params["geo_near"]), "predicate": "aug:near",
+                             "object": peer.to_numpy()[idx[:, 1:].ravel()], "object_kind": ENTITY})
+        aug = pd.concat([aug, near], ignore_index=True)
+        info["near_edges"] = len(near)
     graph = Graph.from_triples(aug, params["direction"]) if aug is not triples else base
     starts = np.flatnonzero(pd.Index(graph.keys).isin(entity_keys)) if params["start"] == "entities" else np.arange(len(graph.keys))
     if params["start"] == "entities":

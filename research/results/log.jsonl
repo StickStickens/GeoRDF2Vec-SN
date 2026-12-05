@@ -64,3 +64,13 @@
 {"dataset": "dmg777k", "name": "shortest description only, C100", "macro_f1": 0.8256975125161713, "accuracy": 0.8751248751248751, "mcc": 0.8238129308317894}
 {"dataset": "bgs", "name": "walk embedding rdf2vec_tl, 5x10", "macro_f1": 0.7404367053279407, "accuracy": 0.7744565217391305, "mcc": 0.5093498161271891, "macro_f1_std_folds": 0.06560158781113748}
 {"dataset": "bgs", "name": "walk embedding rdf2vec_tl_text, 5x10", "macro_f1": 0.7709556913917295, "accuracy": 0.8019927536231884, "mcc": 0.5683656984280596, "macro_f1_std_folds": 0.08696676791501905}
+{"dataset": "dmg777k", "name": "words, long descriptions cut to intro (first None words)", "macro_f1": 0.8607008517960131, "accuracy": 0.903096903096903, "mcc": 0.8598198774381571, "C": 10}
+{"dataset": "dmg777k", "name": "self-training on intro-cut words (None)", "macro_f1": 0.8779125747634218, "accuracy": 0.9140859140859141, "mcc": 0.8741755505390252, "pseudo": 2367}
+{"dataset": "dmg777k", "name": "words + intro-cut words (None)", "macro_f1": 0.8646664068025561, "accuracy": 0.9080919080919081, "mcc": 0.8665348923045709, "C": 10}
+{"dataset": "dmg777k", "name": "words, long descriptions cut to intro (first 60 words)", "macro_f1": 0.8612483231809875, "accuracy": 0.8941058941058941, "mcc": 0.847860529353795, "C": 10}
+{"dataset": "dmg777k", "name": "self-training on intro-cut words (60)", "macro_f1": 0.8749478811465288, "accuracy": 0.9090909090909091, "mcc": 0.8674191809949623, "pseudo": 2341}
+{"dataset": "dmg777k", "name": "words + intro-cut words (60)", "macro_f1": 0.8501187780865062, "accuracy": 0.8971028971028971, "mcc": 0.8520675616445115, "C": 10}
+{"dataset": "dmg777k", "name": "words, long descriptions cut to intro (first 120 words)", "macro_f1": 0.848950521566627, "accuracy": 0.8911088911088911, "mcc": 0.8436217018244354, "C": 10}
+{"dataset": "dmg777k", "name": "self-training on intro-cut words (120)", "macro_f1": 0.8716015950882747, "accuracy": 0.9120879120879121, "mcc": 0.8712249075511491, "pseudo": 2435}
+{"dataset": "dmg777k", "name": "words + intro-cut words (120)", "macro_f1": 0.8555602893069538, "accuracy": 0.9000999000999002, "mcc": 0.8559709408561373, "C": 10}
+{"dataset": "bgs", "name": "walk embedding geo_best_text, 5x10", "macro_f1": 0.8058726220819201, "accuracy": 0.8282608695652175, "mcc": 0.6310962781145593, "macro_f1_std_folds": 0.07166681130607179}
