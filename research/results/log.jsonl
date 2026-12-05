@@ -1,0 +1,66 @@
+{"dataset": "dmg777k", "name": "A_words_h1", "macro_f1": 0.8657607183636975, "accuracy": 0.9110889110889111, "mcc": 0.8703423487475265, "C": 10}
+{"dataset": "dmg777k", "name": "A_words_h2", "macro_f1": 0.861212893500111, "accuracy": 0.906093906093906, "mcc": 0.8655287486530631, "C": 10}
+{"dataset": "bgs", "name": "A_words_h1", "macro_f1": 0.8777248981355669, "accuracy": 0.8886473429951691, "mcc": 0.7657512699955865, "macro_f1_std_folds": 0.06211343553740314}
+{"dataset": "bgs", "name": "A_words_h2", "macro_f1": 0.9204327288268066, "accuracy": 0.9292270531400966, "mcc": 0.8553939605029904, "macro_f1_std_folds": 0.06579748017263255}
+{"dataset": "dmg777k", "name": "D_text_only_description", "macro_f1": 0.8512445371268902, "accuracy": 0.8971028971028971, "mcc": 0.8510043565594105, "C": 10}
+{"dataset": "dmg777k", "name": "D_text_no_description", "macro_f1": 0.417294386620652, "accuracy": 0.4945054945054945, "mcc": 0.29577096593938357, "C": 10}
+{"dataset": "dmg777k", "name": "D_text_address_only", "macro_f1": 0.3529687496825293, "accuracy": 0.46053946053946054, "mcc": 0.2510602864627557, "C": 10}
+{"dataset": "dmg777k", "name": "D_text_names_only", "macro_f1": 0.2878614311836597, "accuracy": 0.46353646353646355, "mcc": 0.09913691103193671, "C": 100}
+{"dataset": "bgs", "name": "D_text_only_lithdesc", "macro_f1": 0.817911510447425, "accuracy": 0.8407004830917871, "mcc": 0.6613528656147074, "macro_f1_std_folds": 0.06705692751366026}
+{"dataset": "bgs", "name": "D_text_no_lithdesc", "macro_f1": 0.8624607903853324, "accuracy": 0.8717391304347825, "mcc": 0.7326639158046888, "macro_f1_std_folds": 0.06926991434009508}
+{"dataset": "bgs", "name": "D_text_labels_only", "macro_f1": 0.7305506687417143, "accuracy": 0.7722222222222221, "mcc": 0.4944949540364806, "macro_f1_std_folds": 0.08279673109940174}
+{"dataset": "bgs", "name": "walk embedding rdf2vec_tl (seed 0), 5x10", "macro_f1": 0.755768043270317, "accuracy": 0.7795652173913042, "mcc": 0.5277144396574942, "macro_f1_std_folds": 0.07208611161869923}
+{"dataset": "dmg777k", "name": "neighbourhood bag, 1 hop", "macro_f1": 0.41928732827155707, "accuracy": 0.46153846153846156, "mcc": 0.27650313705205604, "C": 1}
+{"dataset": "dmg777k", "name": "neighbourhood bag, 2 hops", "macro_f1": 0.739556367493072, "accuracy": 0.7702297702297702, "mcc": 0.6766114752635711, "C": 10}
+{"dataset": "dmg777k", "name": "words, 1 hop", "macro_f1": 0.8657607183636975, "accuracy": 0.9110889110889111, "mcc": 0.8703423487475265, "C": 10}
+{"dataset": "dmg777k", "name": "words, 2 hops", "macro_f1": 0.861212893500111, "accuracy": 0.906093906093906, "mcc": 0.8655287486530631, "C": 10}
+{"dataset": "dmg777k", "name": "words, 1+2-grams", "macro_f1": 0.8375401112696924, "accuracy": 0.8931068931068931, "mcc": 0.8436483632786391, "C": 10}
+{"dataset": "dmg777k", "name": "char 3-5-grams, 2 hops", "macro_f1": 0.8582326667216333, "accuracy": 0.906093906093906, "mcc": 0.865024118520946, "C": 100}
+{"dataset": "dmg777k", "name": "grid cells", "macro_f1": 0.2782222544074675, "accuracy": 0.3706293706293706, "mcc": 0.16460012888471537, "C": 10}
+{"dataset": "dmg777k", "name": "geo-context text k=10", "macro_f1": 0.34392703589619755, "accuracy": 0.48451548451548454, "mcc": 0.27150856087609826, "C": 10}
+{"dataset": "dmg777k", "name": "sentence encoder minilm", "macro_f1": 0.7801654822322691, "accuracy": 0.8121878121878122, "mcc": 0.7369571522941083, "C": 100}
+{"dataset": "dmg777k", "name": "sentence encoder e5s", "macro_f1": 0.8461392585539895, "accuracy": 0.8911088911088911, "mcc": 0.8436259214113396, "C": 10}
+{"dataset": "dmg777k", "name": "expected-walk words, steps 1-2, uniform", "macro_f1": 0.8038961857431781, "accuracy": 0.8621378621378621, "mcc": 0.8045328931613949, "C": 10}
+{"dataset": "dmg777k", "name": "expected-walk words, steps 1-2, geo", "macro_f1": 0.8032363866170554, "accuracy": 0.8611388611388612, "mcc": 0.8033866355802066, "C": 10}
+{"dataset": "dmg777k", "name": "concat words + 0.5 neigh2", "macro_f1": 0.8498332214294961, "accuracy": 0.9000999000999002, "mcc": 0.8572692424743904, "C": 10}
+{"dataset": "dmg777k", "name": "stack words + neigh2", "macro_f1": 0.8230147129318628, "accuracy": 0.8621378621378621, "mcc": 0.814631756597912, "base": "{'words1': (100, 0.922), 'neigh2': (10, 0.85)}"}
+{"dataset": "dmg777k", "name": "concat words + 0.5 grid", "macro_f1": 0.8481252876810489, "accuracy": 0.8991008991008991, "mcc": 0.8535063309122265, "C": 100}
+{"dataset": "dmg777k", "name": "stack words + grid", "macro_f1": 0.8229668679606851, "accuracy": 0.8631368631368631, "mcc": 0.8112010165805448, "base": "{'words1': (100, 0.922), 'grid': (100, 0.443)}"}
+{"dataset": "dmg777k", "name": "stack words + geo-context", "macro_f1": 0.8305186064612655, "accuracy": 0.8731268731268731, "mcc": 0.8251895346869305, "base": "{'words1': (100, 0.922), 'geoctx': (100, 0.519)}"}
+{"dataset": "dmg777k", "name": "walk embedding rdf2vec_tl (seed 0)", "macro_f1": 0.7012029591048399, "accuracy": 0.7352647352647352, "mcc": 0.6141844142776022, "C": 1}
+{"dataset": "dmg777k", "name": "concat words + 0.5 walk embedding", "macro_f1": 0.8465661571044727, "accuracy": 0.8911088911088911, "mcc": 0.8432724550320226, "C": 10}
+{"dataset": "dmg777k", "name": "stack words + walk embedding", "macro_f1": 0.8213306702883134, "accuracy": 0.8601398601398601, "mcc": 0.8105532695395685, "base": "{'words1': (100, 0.922), 'emb': (10, 0.795)}"}
+{"dataset": "dmg777k", "name": "self-training: words", "macro_f1": 0.8920850238442732, "accuracy": 0.9280719280719281, "mcc": 0.8928496722494708, "pseudo": 2530}
+{"dataset": "dmg777k", "name": "self-training: words + 0.3 neighbourhood", "macro_f1": 0.9009941119848204, "accuracy": 0.935064935064935, "mcc": 0.9035181579511341, "pseudo": 2530}
+{"dataset": "bgs", "name": "neighbourhood bag, 1 hop", "macro_f1": 0.8123177713489057, "accuracy": 0.8352657004830918, "mcc": 0.6473873862640409, "macro_f1_std_folds": 0.057500958536755464}
+{"dataset": "bgs", "name": "neighbourhood bag, 2 hops", "macro_f1": 0.8774259827101221, "accuracy": 0.895048309178744, "mcc": 0.7805503132298381, "macro_f1_std_folds": 0.09431453560843715}
+{"dataset": "bgs", "name": "words, 1 hop", "macro_f1": 0.8777248981355669, "accuracy": 0.8886473429951691, "mcc": 0.7657512699955865, "macro_f1_std_folds": 0.06211343553740314}
+{"dataset": "bgs", "name": "words, 2 hops", "macro_f1": 0.9204327288268066, "accuracy": 0.9292270531400966, "mcc": 0.8553939605029904, "macro_f1_std_folds": 0.06579748017263255}
+{"dataset": "bgs", "name": "words, 1+2-grams", "macro_f1": 0.9245697682579637, "accuracy": 0.9320048309178743, "mcc": 0.8610550211258502, "macro_f1_std_folds": 0.05434483549887299}
+{"dataset": "bgs", "name": "char 3-5-grams, 2 hops", "macro_f1": 0.9065420836004667, "accuracy": 0.9177536231884056, "mcc": 0.8308476560586678, "macro_f1_std_folds": 0.07102942116458577}
+{"dataset": "bgs", "name": "grid cells", "macro_f1": 0.798594719868729, "accuracy": 0.8236714975845411, "mcc": 0.6226073844324816, "macro_f1_std_folds": 0.10149433785528483}
+{"dataset": "bgs", "name": "geo-context text k=10", "macro_f1": 0.8478914895398452, "accuracy": 0.8664251207729469, "mcc": 0.7152394951682512, "macro_f1_std_folds": 0.07940663513731452}
+{"dataset": "bgs", "name": "sentence encoder minilm", "macro_f1": 0.7590845219040463, "accuracy": 0.7827294685990336, "mcc": 0.5339581206489181, "macro_f1_std_folds": 0.10429690146727624}
+{"dataset": "bgs", "name": "sentence encoder e5s", "macro_f1": 0.8723680534856781, "accuracy": 0.8892512077294685, "mcc": 0.7696325597192188, "macro_f1_std_folds": 0.07754927789202963}
+{"dataset": "bgs", "name": "expected-walk words, steps 1-2, uniform", "macro_f1": 0.8198740422372892, "accuracy": 0.8455314009661836, "mcc": 0.6621655997581197, "macro_f1_std_folds": 0.08769334044509461}
+{"dataset": "bgs", "name": "expected-walk words, steps 1-2, geo", "macro_f1": 0.8269319748170432, "accuracy": 0.8514492753623188, "mcc": 0.6763838909656591, "macro_f1_std_folds": 0.08196488877963024}
+{"dataset": "bgs", "name": "concat words + 0.5 neigh2", "macro_f1": 0.9220820162472726, "accuracy": 0.9321256038647342, "mcc": 0.8603859938665803, "macro_f1_std_folds": 0.07748372082142392}
+{"dataset": "bgs", "name": "stack words + neigh2", "macro_f1": 0.9321448054974973, "accuracy": 0.9376811594202897, "mcc": 0.873268650244589}
+{"dataset": "bgs", "name": "concat words + 0.5 grid", "macro_f1": 0.9172504953599431, "accuracy": 0.9264492753623189, "mcc": 0.8492655952441904, "macro_f1_std_folds": 0.06741492656921591}
+{"dataset": "bgs", "name": "stack words + grid", "macro_f1": 0.9415883363516986, "accuracy": 0.946135265700483, "mcc": 0.8903038143877473}
+{"dataset": "bgs", "name": "stack words + geo-context", "macro_f1": 0.9415883363516986, "accuracy": 0.946135265700483, "mcc": 0.8903038143877473}
+{"dataset": "bgs", "name": "walk embedding rdf2vec_tl (seed 0)", "macro_f1": 0.7489461291572298, "accuracy": 0.7780193236714976, "mcc": 0.5143569365603541, "macro_f1_std_folds": 0.06245718665379118}
+{"dataset": "bgs", "name": "concat words + 0.5 walk embedding", "macro_f1": 0.9308397793531417, "accuracy": 0.9375603864734299, "mcc": 0.8735920416982998, "macro_f1_std_folds": 0.05802095420820503}
+{"dataset": "bgs", "name": "stack words + walk embedding", "macro_f1": 0.932579569441389, "accuracy": 0.9378019323671496, "mcc": 0.875305191265796}
+{"dataset": "bgs", "name": "self-training: words", "macro_f1": 0.9086974300753787, "accuracy": 0.9206521739130433, "mcc": 0.8371377010130492}
+{"dataset": "bgs", "name": "self-training: words + 0.3 neighbourhood", "macro_f1": 0.9196954562330121, "accuracy": 0.9291062801932367, "mcc": 0.8542084905598973}
+{"dataset": "dmg777k", "name": "first 6 words of the description", "macro_f1": 0.8044471098943891, "accuracy": 0.8501498501498501, "mcc": 0.7829785892864912, "C": 10}
+{"dataset": "dmg777k", "name": "words + 0.5 first 6 words", "macro_f1": 0.8606663111016621, "accuracy": 0.9100899100899101, "mcc": 0.8699246001841314, "C": 10}
+{"dataset": "dmg777k", "name": "per-description LR, mean prob, C10", "macro_f1": 0.8247228923893951, "accuracy": 0.8731268731268731, "mcc": 0.8230545922978681}
+{"dataset": "dmg777k", "name": "per-description LR, max prob, C10", "macro_f1": 0.8255619039434311, "accuracy": 0.8741258741258742, "mcc": 0.8241325536441418}
+{"dataset": "dmg777k", "name": "shortest description only, C10", "macro_f1": 0.8276010524567786, "accuracy": 0.8771228771228772, "mcc": 0.8251854023596542}
+{"dataset": "dmg777k", "name": "per-description LR, mean prob, C100", "macro_f1": 0.8187987255746367, "accuracy": 0.8681318681318682, "mcc": 0.816753642837412}
+{"dataset": "dmg777k", "name": "per-description LR, max prob, C100", "macro_f1": 0.8186033684193488, "accuracy": 0.8681318681318682, "mcc": 0.8164444306527331}
+{"dataset": "dmg777k", "name": "shortest description only, C100", "macro_f1": 0.8256975125161713, "accuracy": 0.8751248751248751, "mcc": 0.8238129308317894}
+{"dataset": "bgs", "name": "walk embedding rdf2vec_tl, 5x10", "macro_f1": 0.7404367053279407, "accuracy": 0.7744565217391305, "mcc": 0.5093498161271891, "macro_f1_std_folds": 0.06560158781113748}
+{"dataset": "bgs", "name": "walk embedding rdf2vec_tl_text, 5x10", "macro_f1": 0.7709556913917295, "accuracy": 0.8019927536231884, "mcc": 0.5683656984280596, "macro_f1_std_folds": 0.08696676791501905}
