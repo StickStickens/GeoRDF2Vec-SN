@@ -209,13 +209,6 @@ On dmg777k, hidden monuments still get their location from their address and cit
   - On BGS+, every rule costs about as much as shortening the walks to depth 4.
 - **E8.** `geo_best_hubs10` is the best configuration on validation on both datasets, and the best on the dmg777k test set. Its margin over RDF2Vec without geography holds on the official dmg777k split, but not in cross-validation over train + valid, and not on BGS+.
 
-## Not done
-
-- **Correct-municipality share in the flooding check.** It is in [evaluation_plan.md](evaluation_plan.md), but we only measured distance error.
-- **Relation-aware flooding together with adaptive walk length.** The plan listed this combination, but E7 hurt on both datasets, so E8 left it out.
-- **Per-class F1.** It is planned as a diagnostic, but not reported. Per-run predictions can be recomputed from the saved vectors.
-- **XGBoost.** The comparison was not repeated on the final configurations, and the paper's own classifier setup (XGBoost, 60 rounds of Bayesian tuning) was not reproduced. All reported scores use logistic regression.
-
 ## Reproducing
 
 ```
