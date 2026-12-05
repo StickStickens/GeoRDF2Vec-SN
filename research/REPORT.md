@@ -128,9 +128,22 @@ The walk embedding was reproduced first with our runner (`research/embed.py`, th
 | + word nodes | 0.771 | 0.792 | *queued* | *queued* |
 | GeoRDF2Vec best (relation-aware, hubs10, no lang) + word nodes | 0.806 | 0.792 | *queued* | *queued* |
 | *for reference: M4 `geo_best_hubs10`, 5 seeds* | *0.795 ± 0.049* | *0.758* | *0.705* | *0.691* |
-| RDF2Vec + word nodes + "near" edges to the 5 nearest peers (geo-context in walks) | *queued* | *queued* | – | – |
+| RDF2Vec + word nodes + "near" edges to the 5 nearest peers (geo-context in walks) | **0.825** | 0.919 | – | – |
+
+Spatial-block CV of the BGS+ walk embeddings (random folds → unseen regions):
+
+| Embedding | Random folds | Unseen regions |
+|---|---|---|
+| + word nodes | 0.785 | 0.705 |
+| GeoRDF2Vec best + word nodes | 0.804 | 0.705 |
+| + word nodes + near edges | 0.819 | 0.676 |
+| *M4 `geo_best_hubs10`* | *0.795* | *0.684* |
 
 - **On BGS+, word nodes lift both walk types by about 0.03 CV** (RDF2Vec 0.740 → 0.771; GeoRDF2Vec best 0.795 in M4 → 0.806). This is within one seed's noise (std 0.02–0.06), so it needs more seeds before it counts.
+- **"Near" edges give the best walk embedding on BGS+** (0.825 CV, +0.03 over M4's best), but they don't transfer:
+  - On unseen regions they score 0.676, below the same walks without them (0.705).
+  - Inside a walk embedding, the neighbours become a region fingerprint, much like grid cells. As a separate TF-IDF block (section 4), the same neighbours stay content and transfer.
+  - So geo-context should be added *next to* the embedding, not *into* the walks.
 - **Why the gain is small:** a monument has ~20 edges and one leads to its description, so only ~1.5% of walk steps land on a word node.
 - **Stronger variants for later:** attach words to the entity directly, or up-weight literal edges.
 
@@ -176,7 +189,7 @@ All of these are in `research/results/log.jsonl`.
 2. **Next 3 hours:**
    - **Seeds:** 2 more seeds for the word-node embeddings, so their gain is more than one run.
    - **Words on the entity:** walks with words attached directly to the entity (stronger text in walks).
-   - **Geo-context inside the walks:** add edges from each entity to its k nearest peers, a "near" relation, and test it with GeoRDF2Vec walks. This is the walk-native version of the one geographic signal that survives unseen regions.
+   - **More seeds for the near-edge walks:** done once (section 5). It raises CV but loses on unseen regions; check whether that holds over seeds.
    - **Long dmg777k texts:** they are the remaining error (castles/estates vs. their outbuildings). Cutting them to the introduction did not help, so the fix probably needs labels at component level, or a model that reads which building the description is about.
 3. **Compute.** Feature methods run in minutes here; walk embeddings are the bottleneck (~45 min each, ~3× slower than the M1 runs in M4). A desktop with 16+ fast cores would cut this to ~15 min, and a 5-seed walk study (2 datasets × 4 configurations × 5 seeds = 40 runs) would take ~10 h there instead of ~30 h here.
 
